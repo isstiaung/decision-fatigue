@@ -245,8 +245,8 @@ test('a permission dialog is one decision, and the wait it opens is not a second
 
   expect(tally?.today.counts.permission).toBe(1)
   expect(tally?.today.sessions).toEqual(['session-a'])
-  expect(statuses).toContain('decision fatigue ▱▱▱▱▱ 3% fresh')
-  expect(statuses.at(-1)).toBe('decision fatigue ▱▱▱▱▱ 2% fresh')
+  expect(statuses).toContain('▱▱▱▱▱ 3% fresh')
+  expect(statuses.at(-1)).toBe('▱▱▱▱▱ 2% fresh')
 })
 
 test('three dialogs answered inside one wait are three decisions', async ($, on) => {
@@ -491,7 +491,7 @@ test('a toast another session raised shows here too, once', async ($, on) => {
   })
 
   await $.session.start({ cwd: '/', surface: 'terminal', isInteractive: true })
-  expect(statuses.at(-1)).toBe('decision fatigue ▰▱▱▱▱ 25% fresh')
+  expect(statuses.at(-1)).toBe('▰▱▱▱▱ 25% fresh')
 
   // Elsewhere, a decision takes the level to 60%, tired. By the time this
   // session looks it has slipped back under the line.
@@ -508,7 +508,7 @@ test('a toast another session raised shows here too, once', async ($, on) => {
   await clock.advance(MINUTE)
   expect(toasts.length).toBe(1)
   expect(toasts[0]).toMatch(/^60% tired: 23 decisions today across your sessions\./)
-  expect(statuses.at(-1)).toBe('decision fatigue ▰▰▰▱▱ 57% steady')
+  expect(statuses.at(-1)).toBe('▰▰▰▱▱ 57% steady')
 
   await clock.advance(5 * MINUTE)
   expect(toasts.length).toBe(1)
@@ -579,7 +579,7 @@ test('saying how you feel moves the capacity the least that agrees, for every se
     'Noted: you feel tired at 16 points, which read 40%. Capacity 40 → 24.6 points, so the level now reads 65% (tired), in every session.',
   )
   expect(stored()?.capacity).toBe(24.6)
-  expect(statuses.at(-1)).toBe('decision fatigue ▰▰▰▱▱ 65% tired')
+  expect(statuses.at(-1)).toBe('▰▰▰▱▱ 65% tired')
   expect((await $.command.run({ ...RUN, args: '' })).text).toMatch(
     /Capacity: 24\.6 points is 100%\. Your 2 check-ins moved it from the default, 40\./,
   )
@@ -669,7 +669,7 @@ test('the tally an earlier build kept is carried over once, and left where it wa
   const { tally: stored, raw, statuses } = engine(on, { entries: { [EARLIER_KEY]: first } })
 
   await $.session.start({ cwd: '/', surface: 'terminal', isInteractive: false })
-  expect(statuses.at(-1)).toBe('decision fatigue ▱▱▱▱▱ 8% fresh')
+  expect(statuses.at(-1)).toBe('▱▱▱▱▱ 8% fresh')
 
   await $.classic.PermissionRequest({ tool_name: 'Bash', tool_input: {} })
   await clock.settle()

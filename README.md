@@ -6,7 +6,7 @@ Every session that loads the mod adds to the same tally, so the level reflects t
 
 ## What you see
 
-- **Status line**, in every session: `decision fatigue ▰▰▱▱▱ 42% steady`. It refreshes each minute, so decisions made in other sessions show up and the level drops as you rest.
+- **Status line**, in every session: `decision-fatigue: ▰▰▱▱▱ 42% steady`. It refreshes each minute, so decisions made in other sessions show up and the level drops as you rest.
 - **`/fatigue`**: the level, today's decisions by kind and by number of sessions, the day's peak, how long until the level recovers, and earlier days.
 - **`/fatigue feel fresh|steady|tired|fried`**: tell it how you actually feel. If the reading disagrees, the capacity moves just enough to agree, for every session. One check-in halves or doubles the capacity at most, so one odd day does not rescale everything. `/fatigue feel reset` forgets what it learned.
 - **`/fatigue reset`**: clears the level to 0%. Today's counts are kept.
