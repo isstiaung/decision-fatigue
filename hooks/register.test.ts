@@ -466,7 +466,7 @@ test('a level that hovers at the edge of tired raises one toast, not one per cro
   await decide()
   expect(toasts.length).toBe(1)
   expect(toasts[0]).toBe(
-    "60% tired: 24 decisions today across your sessions. Take a break, or run /fatigue feel if that's off.",
+    '60% tired: 24 decisions today across your sessions. Time for a break?',
   )
 
   // Ten minutes of rest takes it back under 60%; the next decisions cross again.
@@ -818,7 +818,7 @@ test('with no decisions yet, messages that decided nothing are not called other'
   )
 })
 
-test('the toast fits its box: three lines of forty characters', () => {
+test('the toast fits its box, and one line of a plain terminal', () => {
   // The box wraps at words and cuts off what runs past its third line.
   const lines = (text: string): string[] =>
     text.split(' ').reduce<string[]>((rows, word) => {
@@ -839,8 +839,11 @@ test('the toast fits its box: three lines of forty characters', () => {
 
   expect(lines(nudgeText(usual, NOON, SETTINGS))).toEqual([
     '60% tired: 24 decisions today across',
-    'your sessions. Take a break, or run',
-    "/fatigue feel if that's off.",
+    'your sessions. Time for a break?',
   ])
   expect(lines(nudgeText(worst, NOON, SETTINGS)).length).toBeLessThanOrEqual(3)
+  // In a plain terminal it is one line after the mod's name, cut at the
+  // window's edge: it fits a window eighty columns wide.
+  expect(`  decision-fatigue: ${nudgeText(worst, NOON, SETTINGS)}`.length).toBeLessThanOrEqual(96)
+  expect(`  decision-fatigue: ${nudgeText(usual, NOON, SETTINGS)}`.length).toBeLessThanOrEqual(90)
 })

@@ -365,13 +365,14 @@ export const NUDGE_SHOWN_MS = 10_000
 // The toast's words, from the nudge as it was raised: the session that
 // crossed the line and every session that hears of it say the same thing.
 // A toast is a small box under the mod's name, three lines of about forty
-// characters, and what runs past that is cut off: these fit.
+// characters, or in a plain terminal one line beside the prompt; what runs
+// past either is cut off. These fit both.
 export const nudgeText = (tally: Tally, now: number, settings: Settings): string => {
   const percent = tally.nudge?.percent ?? percentAt(tally, now, settings)
   const band = tally.nudge?.band ?? bandOf(percent)
   const decisions = decisionsIn(rolled(tally, now).today.counts)
 
-  return `${percent}% ${band}: ${plural(decisions, ['decision', 'decisions'])} today across your sessions. Take a break, or run /fatigue feel if that's off.`
+  return `${percent}% ${band}: ${plural(decisions, ['decision', 'decisions'])} today across your sessions. Time for a break?`
 }
 
 const CELLS = 5
