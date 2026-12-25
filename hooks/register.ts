@@ -349,7 +349,7 @@ const command = async (
   }
 
   if (verb === 'reset' && object === undefined) {
-    text = 'Decision fatigue cleared to 0%. Today\u2019s counts are kept.'
+    text = 'Cleared to 0%. Today\u2019s counts are kept.'
     change = cleared
   } else if (verb === 'feel' && object === 'reset') {
     text = `Check-ins forgotten: capacity is back to the default, ${settings.capacity} points.`

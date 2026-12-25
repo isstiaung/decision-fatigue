@@ -506,7 +506,8 @@ export const report = (tally: Tally, now: number, settings: Settings): string =>
   const percent = percentOf(points, capacity)
   const { today } = open
   const decisions = decisionsIn(today.counts)
-  const lines = [`Decision fatigue: ${percent}% (${bandOf(percent)}) ${bar(percent)}`]
+  // Claude Code draws the mod's name in front of a command's reply, so the first line does not repeat it.
+  const lines = [`${percent}% (${bandOf(percent)}) ${bar(percent)}`]
   const others: readonly [string, string] =
     decisions === 0 ? ['message', 'messages'] : ['other message', 'other messages']
   const unread =
