@@ -1,6 +1,6 @@
 {
   "name": "decision-fatigue",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Tracks the decisions you make across all your Claude Code sessions and shows the load as one decision-fatigue level.",
   "userConfig": {
     "capacity": {
