@@ -1,0 +1,31 @@
+{
+  "name": "decision-fatigue",
+  "version": "0.2.0",
+  "description": "Tracks the decisions you make across all your Claude Code sessions and shows the load as one decision-fatigue level.",
+  "userConfig": {
+    "capacity": {
+      "type": "number",
+      "title": "Capacity",
+      "description": "How many points read as 100%, until you teach it with /fatigue feel. A permission prompt or a message that decides is 1 point; a plan or a question you answer is 2.",
+      "default": 40
+    },
+    "halfLifeMinutes": {
+      "type": "number",
+      "title": "Recovery half-life (minutes)",
+      "description": "The level halves each time this many minutes pass.",
+      "default": 60
+    },
+    "classify": {
+      "type": "boolean",
+      "title": "Tell decisions from remarks",
+      "description": "Use one small model call per message you type to tell a message that decides or directs from one that asks or remarks. Only the first kind counts. Off, every typed message counts.",
+      "default": true
+    },
+    "ease": {
+      "type": "boolean",
+      "title": "Ask Claude to ease off when tired",
+      "description": "At 60% and above, add a hidden note to your prompts asking Claude to put fewer decisions to you.",
+      "default": false
+    }
+  }
+}

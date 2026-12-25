@@ -1,0 +1,5 @@
+{
+  "name": "decision-fatigue",
+  "owner": { "name": "Sainath" },
+  "plugins": [{ "name": "decision-fatigue", "source": "./" }]
+}
