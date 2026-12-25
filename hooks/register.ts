@@ -15,6 +15,7 @@ import {
   MAX_CAPACITY,
   MIN_CAPACITY,
   NEWER,
+  NUDGE_SHOWN_MS,
   nudgeFor,
   nudgeText,
   parse,
@@ -133,7 +134,7 @@ const refresh = async (
       now - raisedAt < NUDGE_FRESH_MS
 
     if (isNews) {
-      $.ui.toast(nudgeText(tally, now, settings))
+      $.ui.toast(nudgeText(tally, now, settings), { timeoutMs: NUDGE_SHOWN_MS })
     }
 
     memo.nudgeAt = raisedAt
@@ -226,7 +227,7 @@ const record = async (
 
     if (isNews) {
       memo.nudgeAt = after.nudge?.at ?? now
-      $.ui.toast(nudgeText(after, now, settings))
+      $.ui.toast(nudgeText(after, now, settings), { timeoutMs: NUDGE_SHOWN_MS })
     }
   } catch {
     // Left uncounted.

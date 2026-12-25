@@ -359,14 +359,19 @@ const HOW_TO_FEEL = '/fatigue feel fresh|steady|tired|fried'
 export const percentAt = (tally: Tally, now: number, settings: Settings): number =>
   percentOf(levelAt(tally, now, settings.halfLifeMs), capacityOf(tally, settings))
 
+// How long a toast stays up: long enough to read three lines.
+export const NUDGE_SHOWN_MS = 10_000
+
 // The toast's words, from the nudge as it was raised: the session that
 // crossed the line and every session that hears of it say the same thing.
+// A toast is a small box under the mod's name, three lines of about forty
+// characters, and what runs past that is cut off: these fit.
 export const nudgeText = (tally: Tally, now: number, settings: Settings): string => {
   const percent = tally.nudge?.percent ?? percentAt(tally, now, settings)
   const band = tally.nudge?.band ?? bandOf(percent)
   const decisions = decisionsIn(rolled(tally, now).today.counts)
 
-  return `Decision fatigue reached ${percent}% (${band}): ${decisions} decisions today, across your sessions. A short break brings it down. Not how you feel? ${HOW_TO_FEEL}`
+  return `${percent}% ${band}: ${plural(decisions, ['decision', 'decisions'])} today across your sessions. Take a break, or run /fatigue feel if that's off.`
 }
 
 const CELLS = 5
