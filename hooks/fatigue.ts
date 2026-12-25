@@ -389,11 +389,12 @@ export const statusLine = (tally: Tally, now: number, settings: Settings): strin
     capacityOf(tally, settings),
   )
 
-  return `decision fatigue ${bar(percent)} ${percent}% ${bandOf(percent)}`
+  // Claude Code draws the mod's name in front of this, so the text does not repeat it.
+  return `${bar(percent)} ${percent}% ${bandOf(percent)}`
 }
 
 export const NEWER =
-  'decision fatigue: another session runs a newer version of this mod. /reload-plugins here to rejoin the tally.'
+  'another session runs a newer version of this mod. /reload-plugins here to rejoin the tally.'
 
 const tenth = (n: number): string => String(Math.round(n * 10) / 10)
 
