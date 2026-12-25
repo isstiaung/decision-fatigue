@@ -541,7 +541,7 @@ test('/fatigue reports every session, and reset clears the level', async ($, on)
   const shown = await $.command.run({ ...RUN, args: '' })
 
   expect(shown.text).toBe(report(tally, NOON, SETTINGS))
-  expect(shown.text).toMatch(/^Decision fatigue: 70% \(tired\) ▰▰▰▰▱/)
+  expect(shown.text).toMatch(/^70% \(tired\) ▰▰▰▰▱/)
   expect(shown.text).toMatch(
     /Today: 28 decisions in 2 sessions \(20 permission prompts, 8 messages\)\. Peak 70% at 12:00\. 5 other messages decided nothing and were not counted\./,
   )
@@ -553,7 +553,7 @@ test('/fatigue reports every session, and reset clears the level', async ($, on)
   const reset = await $.command.run({ ...RUN, args: 'reset' })
   const after = stored()
 
-  expect(reset.text).toMatch(/cleared to 0%/)
+  expect(reset.text).toMatch(/^Cleared to 0%/)
   expect(after?.load).toBe(0)
   expect(after?.today.counts.permission).toBe(20)
   expect((await $.command.run({ ...RUN, args: 'nonsense' })).text).toMatch(/^Usage:/)
@@ -765,7 +765,7 @@ test('settings out of range are held to what makes sense', { options: { capacity
 
   const shown = await $.command.run({ ...RUN, args: '' })
 
-  expect(shown.text).toMatch(/^Decision fatigue: 80% \(tired\)/)
+  expect(shown.text).toMatch(/^80% \(tired\)/)
   expect(shown.text).toMatch(/Capacity: 5 points is 100%/)
   expect(shown.text).not.toMatch(/NaN|Infinity/)
 })
