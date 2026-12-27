@@ -4,6 +4,10 @@ A Claude Code mod that tracks how much deciding you have done across all your Cl
 
 Every session that loads the mod adds to the same tally, so the level reflects the whole day, not one conversation.
 
+https://github.com/user-attachments/assets/d8dd8c38-d305-4569-b26d-46cfc8598434
+
+The video is 48 seconds and has no sound; the words on screen carry it. It shows two terminal sessions on a sample working day: the level rises from 5% to 12% as a command is allowed and a plan approved, reads the same in the second session, and reaches 62% tired after Claude asks a question. The second session then shows the nudge, `/fatigue` prints the day's report, and a check-in brings the reading to 55%.
+
 ## What you see
 
 - **Status line**, in every session: `decision-fatigue: ▰▰▱▱▱ 42% steady`. It refreshes each minute, so decisions made in other sessions show up and the level drops as you rest.
